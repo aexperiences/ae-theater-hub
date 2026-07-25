@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Subscriptions</title>
+<link rel="icon" href="/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/config.js"></script>
+<style>
+  *{box-sizing:border-box}html,body{margin:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink,#241d2e);background:var(--paper,#f5f3f7);min-height:100vh}
+  h1,h2,h3{font-family:Georgia,serif;font-weight:800;margin:0}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 20px 70px}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  .sub{color:var(--ink2);font-size:14px;margin:3px 0 12px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .kpi .n{font-family:Georgia,serif;font-weight:800;font-size:24px;color:var(--accent)}
+  .kpi .l{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+  .packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:20px}
+  .pack{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .pack .pn{font-family:Georgia,serif;font-weight:800;font-size:16px}
+  .pack .pp{font-family:Georgia,serif;font-weight:800;font-size:22px;color:var(--accent);margin:4px 0}
+  .pack .pb{font-size:12.5px;color:var(--mut)}
+  .pack .pc{font-size:11.5px;color:var(--ink2);margin-top:8px;border-top:1px solid var(--line2);padding-top:7px}
+  .bar{display:flex;align-items:center;gap:12px;margin:6px 0 10px}.sp{flex:1}
+  .btn{background:linear-gradient(180deg,var(--accent),var(--accent2));color:var(--onAccent);border:none;border-radius:10px;padding:11px 17px;font-weight:700;font-family:Georgia,serif;font-size:14px;cursor:pointer}
+  h3.sec{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:6px 0 8px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:11px 13px;border-bottom:1px solid var(--line)}
+  td{padding:12px 13px;border-bottom:1px solid var(--line2);font-size:14px;vertical-align:top}
+  tr:last-child td{border-bottom:none}tr.row{cursor:pointer}tr.row:hover td{background:var(--cream)}
+  .nm{font-weight:700}.mut{color:var(--mut);font-size:12.5px}
+  .st{font-size:10.5px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:99px}
+  .st.Renewed{background:#e9f4ee;color:#2f6a52}.st.New{background:#efe9f6;color:var(--accent)}.st.Lapsed{background:rgba(0,0,0,.06);color:var(--mut)}
+  .amt{font-family:Georgia,serif;font-weight:800;color:var(--accent)}
+  .scrim{position:fixed;inset:0;background:rgba(20,15,25,.5);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}.scrim.on{display:flex}
+  .modal{background:var(--card);border-radius:16px;max-width:480px;width:100%;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  .modal h2{color:var(--accent);font-size:20px;margin-bottom:12px}
+  .fld{margin-bottom:9px}.fld label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);font-weight:700;margin-bottom:4px}
+  .fld input,.fld select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font:inherit;font-size:13.5px;background:var(--paper);color:var(--ink)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .mrow{display:flex;gap:9px;margin-top:14px}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink2)}.del{color:#b23b3b;border-color:#e6c0c0}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent)!important;outline-offset:2px}
+</style>
+</head>
+<body>
+<script src="/hub-nav.js" defer></script>
+<script src="/data.js"></script>
+<script src="/assistant.js" defer></script>
+<div class="wrap">
+  <div class="eyebrow" id="eb">Musical OS</div>
+  <h1 id="seasonName">Subscriptions</h1>
+  <div class="sub">Season packages and the subscribers who anchor the house.</div>
+  <div class="kpis">
+    <div class="kpi"><div class="n" id="kSubs">—</div><div class="l">Subscribers</div></div>
+    <div class="kpi"><div class="n" id="kRev">—</div><div class="l">Season revenue</div></div>
+    <div class="kpi"><div class="n" id="kRenew">—</div><div class="l">Renewal rate</div></div>
+    <div class="kpi"><div class="n" id="kSeats">—</div><div class="l">Season seats held</div></div>
+  </div>
+  <h3 class="sec">Packages</h3>
+  <div class="packs" id="packs"></div>
+  <div class="bar"><h3 class="sec" style="margin:0">Subscribers</h3><div class="sp"></div><button class="btn" onclick="openNew()">＋ Add subscriber</button></div>
+  <table><thead><tr><th>Patron</th><th>Package</th><th>Seats</th><th>Since</th><th>Status</th><th class="amt" style="text-align:right">Value</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+
+<div class="scrim" id="scrim" onclick="if(event.target===this)close2()"><div class="modal">
+  <h2 id="mTitle">Add subscriber</h2>
+  <div class="fld"><label>Patron</label><input id="f_patron" list="patronList"><datalist id="patronList"></datalist></div>
+  <div class="fld"><label>Package</label><select id="f_package"></select></div>
+  <div class="fld"><label>Seats</label><input id="f_seats" placeholder="e.g. orchC-B-5, orchC-B-6"></div>
+  <div class="two"><div class="fld"><label>Since</label><input id="f_since" placeholder="2026"></div>
+    <div class="fld"><label>Status</label><select id="f_status"><option>Renewed</option><option>New</option><option>Lapsed</option></select></div></div>
+  <div class="fld"><label>Amount ($)</label><input id="f_amount" type="number"></div>
+  <div class="mrow"><button class="btn" style="flex:1" onclick="saveIt()">Save</button><button class="mini del" id="delBtn" onclick="delIt()">Delete</button><button class="mini" onclick="close2()">Cancel</button></div>
+</div></div>
+
+<script>
+(function(){
+  var el=function(id){return document.getElementById(id);};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var money=function(n){n=+n||0;return '$'+Math.round(n).toLocaleString();};
+  var C=window.HUB_CONFIG||{}, BR=C.brand||{}, SEASON=C.season||{packages:[]};
+  var SUBS=[], PATRONS=[], CUR=null;
+  el('eb').textContent=BR.name||''; el('seasonName').textContent=(SEASON.name||'Season')+' · Subscriptions'; document.title=(BR.name||'OS')+' · Subscriptions';
+  el('f_package').innerHTML=(SEASON.packages||[]).map(function(p){return '<option>'+esc(p.name)+'</option>';}).join('');
+
+  function subCount(pkgName){ return SUBS.filter(function(s){return s.package===pkgName;}).length; }
+  function render(){
+    el('packs').innerHTML=(SEASON.packages||[]).map(function(p){
+      return '<div class="pack"><div class="pn">'+esc(p.name)+'</div><div class="pp">'+money(p.price)+'</div><div class="pb">'+esc(p.blurb||'')+'</div><div class="pc"><b>'+subCount(p.name)+'</b> subscriber'+(subCount(p.name)===1?'':'s')+'</div></div>';
+    }).join('');
+    var rev=SUBS.reduce(function(a,s){return a+(+s.amount||0);},0);
+    var renewed=SUBS.filter(function(s){return s.status==='Renewed';}).length;
+    el('kSubs').textContent=SUBS.length; el('kRev').textContent=money(rev);
+    el('kRenew').textContent=(SUBS.length?Math.round(renewed/SUBS.length*100):0)+'%';
+    el('kSeats').textContent=SUBS.reduce(function(a,s){var str=String(s.seats||'');var c=/-/.test(str)?str.split(',').filter(function(x){return x.trim();}).length:(((str.match(/\d+/)||['0'])[0])|0);return a+c;},0);
+    el('rows').innerHTML=SUBS.slice().sort(function(a,b){return (+b.amount||0)-(+a.amount||0);}).map(function(s){
+      return '<tr class="row" data-id="'+esc(s.id)+'"><td><div class="nm">'+esc(s.patron||'—')+'</div></td>'+
+        '<td>'+esc(s.package||'')+'</td>'+
+        '<td class="mut">'+esc(s.seats||'')+'</td>'+
+        '<td class="mut">'+esc(s.since||'')+'</td>'+
+        '<td><span class="st '+esc(s.status||'New')+'">'+esc(s.status||'')+'</span></td>'+
+        '<td class="amt" style="text-align:right">'+money(s.amount)+'</td></tr>';
+    }).join('')||'<tr><td colspan="6" class="mut" style="padding:16px">No subscribers yet.</td></tr>';
+    document.querySelectorAll('[data-id]').forEach(function(r){r.addEventListener('click',function(){openEdit(r.getAttribute('data-id'));});});
+  }
+  var F=['patron','package','seats','since','status','amount'];
+  function openNew(){ CUR=null; el('mTitle').textContent='Add subscriber'; F.forEach(function(k){el('f_'+k).value=k==='status'?'New':(k==='package'?((SEASON.packages[0]||{}).name||''):'');}); el('delBtn').style.display='none'; el('scrim').classList.add('on'); el('f_patron').focus(); }
+  function openEdit(id){ CUR=SUBS.find(function(x){return x.id===id;}); if(!CUR)return; el('mTitle').textContent='Edit subscriber'; F.forEach(function(k){el('f_'+k).value=CUR[k]==null?'':CUR[k];}); el('delBtn').style.display=''; el('scrim').classList.add('on'); }
+  function saveIt(){ var rec=CUR?Object.assign({},CUR):{}; F.forEach(function(k){var v=el('f_'+k).value; if(k==='amount')v=v===''?'':+v; rec[k]=v;}); window.HUBDATA.save('subscriptions',rec).then(function(){close2();load();}); }
+  function delIt(){ if(!CUR||!confirm('Remove this subscriber?'))return; window.HUBDATA.del('subscriptions',CUR.id).then(function(){close2();load();}); }
+  function close2(){ el('scrim').classList.remove('on'); }
+  window.openNew=openNew;window.saveIt=saveIt;window.delIt=delIt;window.close2=close2;
+  window.AssistantContext=function(){ return { view:'subscriptions', season:SEASON.name, packages:(SEASON.packages||[]).map(function(p){return p.name+' $'+p.price;}), subscribers:SUBS.map(function(s){return {patron:s.patron,package:s.package,status:s.status,amount:s.amount};}) }; };
+  function load(){ Promise.all([window.HUBDATA.list('subscriptions'),window.HUBDATA.list('patrons')]).then(function(r){ SUBS=r[0]||[]; PATRONS=r[1]||[]; el('patronList').innerHTML=PATRONS.map(function(p){return '<option value="'+esc(p.name)+'">';}).join(''); render(); }); }
+  load();
+})();
+</script>
+</body>
+</html>
